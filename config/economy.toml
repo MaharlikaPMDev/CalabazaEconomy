@@ -1,0 +1,24 @@
+[economy]
+currency_name = "coin"
+currency_name_plural = "coins"
+currency_symbol = "$"
+starting_balance = 1000
+minimum_balance = 0
+maximum_balance = 9000000000000000
+maximum_transaction = 1000000000
+allow_self_pay = false
+
+[security]
+# Empty means all plugins may call read-only actions, but mutations remain denied.
+allowed_plugins = ["CalabazaFactions"]
+allow_unlisted_balance_reads = true
+allow_unlisted_mutations = false
+require_transaction_id = true
+max_idempotency_records = 10000
+max_audit_records = 10000
+
+[messages]
+balance = "Balance: {symbol}{balance}"
+paid = "Paid {target} {symbol}{amount}."
+received = "Received {symbol}{amount} from {sender}."
+admin_changed = "Updated {target}'s balance to {symbol}{balance}."
